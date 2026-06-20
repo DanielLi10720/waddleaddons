@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "waddleaddons",
+  "version": "${version}",
+  "name": "WaddleAddons",
+  "description": "Personal Hypixel SkyBlock QOL pack. Render Optimizer + more. Client-side cosmetic only.",
+  "authors": ["Waddle"],
+  "license": "ARR",
+  "icon": "assets/waddleaddons/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.waddle.waddleaddons.WaddleAddons"],
+    "modmenu": ["com.waddle.waddleaddons.gui.WaModMenu"]
+  },
+  "mixins": ["waddleaddons.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
