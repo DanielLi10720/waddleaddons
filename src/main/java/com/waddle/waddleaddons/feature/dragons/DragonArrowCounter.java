@@ -29,9 +29,6 @@ public final class DragonArrowCounter {
     public static void onServerTick() {
         if (!enabled()) return;
         serverTime++;
-        if (priority != WitherDragon.NONE && priority.state == WitherDragon.DragonState.ALIVE) {
-            if (serverTime - priority.spawnedTime >= 90) report(priority);
-        }
     }
 
     public static void onWorldChange() {
@@ -125,6 +122,7 @@ public final class DragonArrowCounter {
         if (packet.getVolume() != 1f) return;
         if (priority == WitherDragon.NONE) return;
         if (priority.state != WitherDragon.DragonState.ALIVE) return;
+        if (serverTime - priority.spawnedTime > priority.skipKillTime) return;
         priority.arrowsHit++;
     }
 
